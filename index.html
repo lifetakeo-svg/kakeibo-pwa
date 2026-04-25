@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <title>家計簿PWA</title>
+</head>
+<body>
+  <main class="container">
+    <h1>家計簿アプリ</h1>
+
+    <section class="form-section">
+      <div class="form-group">
+        <label for="date">日付</label>
+        <input type="date" id="date" />
+      </div>
+
+      <div class="form-group">
+        <label for="type">区分</label>
+        <select id="type">
+          <option value="">選択してください</option>
+          <option value="支出">支出</option>
+          <option value="収入">収入</option>
+          <option value="個人費">個人費</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="category">項目</label>
+        <select id="category">
+          <option value="">先に区分を選択してください</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="detail">詳細</label>
+        <input type="text" id="detail" placeholder="内容を入力" />
+      </div>
+
+      <div class="form-group">
+        <label for="amount">金額</label>
+        <input type="number" id="amount" placeholder="金額を入力" min="0" />
+      </div>
+
+      <div class="form-group">
+        <label for="person">対象者</label>
+        <select id="person">
+          <option value="">選択してください</option>
+          <option value="T">健志</option>
+          <option value="N">奈央</option>
+        </select>
+      </div>
+
+      <div class="button-row">
+        <button id="saveBtn" class="primary" type="button">登録</button>
+        <button id="clearBtn" class="secondary" type="button">入力クリア</button>
+      </div>
+    </section>
+
+    <section class="summary-section">
+      <div class="summary-card">
+        <span>支出合計</span>
+        <strong id="expenseTotal">0円</strong>
+      </div>
+      <div class="summary-card">
+        <span>収入合計</span>
+        <strong id="incomeTotal">0円</strong>
+      </div>
+      <div class="summary-card">
+        <span>個人費合計</span>
+        <strong id="personalTotal">0円</strong>
+      </div>
+      <div class="summary-card">
+        <span>収支</span>
+        <strong id="balanceTotal">0円</strong>
+      </div>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2>未出力一覧</h2>
+        <div class="list-actions">
+          <button id="csvBtn" class="primary" type="button">CSV出力</button>
+          <button id="deletePendingBtn" class="danger" type="button">未出力全件削除</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>区分</th>
+              <th>項目</th>
+              <th>詳細</th>
+              <th>金額</th>
+              <th>対象者</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="pendingTableBody">
+            <tr>
+              <td colspan="7" class="empty">まだ未出力の記録がありません</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="list-section">
+      <div class="list-header">
+        <h2>出力済み一覧</h2>
+        <div class="list-actions">
+          <button id="deleteExportedBtn" class="danger" type="button">出力済み全件削除</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>日付</th>
+              <th>区分</th>
+              <th>項目</th>
+              <th>詳細</th>
+              <th>金額</th>
+              <th>対象者</th>
+              <th>出力日時</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="exportedTableBody">
+            <tr>
+              <td colspan="8" class="empty">まだ出力済みの記録がありません</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
